@@ -46,6 +46,38 @@ vector <int> OptimalFun(vector <int> arr){
     }
     return res;
 }
+//you have to find greater element in the whole array otherwise -1
+vector <int> NextGreaterElement(vector <int> arr){
+    int n = arr.size();
+    vector <int> res(n);
+    stack <int> st;
+
+    for(int i = 2*n - 1; i>=0; i-- ){
+        int ind = i%n;
+        int currEl = arr[ind];
+
+        while(!st.empty() && st.top() <= currEl){
+            st.pop();
+
+        }
+
+        if(i<n){
+
+            if(st.empty()){
+                res[i] = - 1;
+            }else{
+                res[i] = st.top();
+
+            }
+            st.push(currEl);
+        }
+
+        return res;
+    }
+
+
+
+}
 
 int main() {
     vector<int> arr = {6, 0, 3, 4, 5, 1};
